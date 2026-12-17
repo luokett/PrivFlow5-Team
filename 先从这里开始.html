@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>PrivFlow 5 · 第 26 题交付导览</title>
+<style>
+:root{--navy:#0d4b4b;--ink:#162c3b;--teal:#08776b;--line:#dae4e6;--quiet:#516877;--blue:#087267}
+*{box-sizing:border-box}
+body{background:#f4f7f8;color:var(--ink);font:16px/1.7 'Segoe UI','Noto Sans SC','Source Han Sans CN','Microsoft YaHei',sans-serif;margin:0;font-variant-numeric:tabular-nums}
+.wrap{max-width:1172px;padding-inline:32px;margin:auto}
+header{background:white;color:#123b40;border-bottom:1px solid var(--line)}
+header .wrap,header b{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{padding-block:18px}
+header span{font-size:14px;color:var(--quiet)}
+header b{letter-spacing:-.8px;font-size:25px;line-height:1.3}
+header svg{width:32px;height:36px}header sup{font-size:13px;border-radius:4px;margin:-10px 0 0 -7px;padding:2px 5px;color:#08695e;background:#e7f5f1}
+main{padding-block:34px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.1vw,42px);letter-spacing:-.04em;line-height:1.3;margin:12px 0 16px}
+h2{font-size:22px;line-height:1.4;letter-spacing:-.02em}
+h3{font-size:16px}
+p,small{color:var(--quiet)}
+small{font-size:14px}
+.eyebrow{color:var(--teal);font-size:14px;font-weight:650;letter-spacing:1.3px}
+a{color:var(--blue);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #158fb0;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px}
+nav .preview{border-radius:6px;background:var(--teal);color:white;font-weight:650;padding:10px 20px}
+nav .preview:hover{background:#065f55;text-decoration:none}
+.interactive{border:1px solid var(--line);background:white;border-radius:12px;padding:21px 23px}
+.interactive .top,.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.interactive .top b{font-weight:650;font-size:19px}
+.toggle{display:flex;gap:3px;background:#eef2f4;border-radius:6px;padding:3px;margin-block:14px}
+button{border:0;background:transparent;color:#405878;flex:1;padding:6px 3px;font:inherit;font-size:14px;cursor:pointer}
+button[aria-pressed="true"]{background:white;color:#006f64;font-weight:bold;box-shadow:0 1px 4px #1d355529;border-radius:5px}
+.row{display:grid;grid-template-columns:112px repeat(8,1fr);gap:5px;align-items:center;margin:9px 0}
+.row span{font-size:14px;color:var(--quiet)}
+.row b{text-align:center;border:1px solid var(--line);border-radius:4px;background:#f4f7f9;color:#98afbf;font:500 15px/2 'Segoe UI',sans-serif}
+.row .keep{background:#e2f7f1;color:#05695f;border-color:#9cdccd;font-weight:700}
+.row .only{background:#fdeee7;color:#ab3c1a;border-color:#e8ad94;font-weight:700}
+#explain{color:var(--teal);font-size:15px;font-weight:600;margin-top:12px;min-height:2.8em}
+#explain.warn{color:#a03a0b}
+.head{margin:30px 0 12px}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;border-top:2px solid var(--navy);border-bottom:1px solid var(--line)}
+.shelf article{border-bottom:1px solid var(--line);padding:14px 0 15px}
+.shelf article:nth-last-child(-n+2){border:0}
+.shelf article div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.shelf span{display:flex;gap:13px;font-weight:600;font-size:15px;flex-wrap:wrap}
+.shelf p{font-size:14px;margin-top:3px}
+.run{padding:17px 21px;background:#e8f3ef;border-left:4px solid #118776;margin:24px 0 0}
+.run p{font-size:15px;margin:5px 0}
+footer{font-size:13px;color:var(--quiet);padding:15px 0 4px}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:24px}.shelf{grid-template-columns:1fr}.shelf article:nth-last-child(2){border-bottom:1px solid var(--line)}header span{max-width:45%;text-align:right}}
+@media (max-width:550px){.wrap{padding-inline:17px}.interactive{padding:12px}main{padding-block:20px}.row{grid-template-columns:80px repeat(8,minmax(0,1fr));gap:3px}.row b{font-size:13px}.row span,button{font-size:12px}.head{margin-top:22px}.shelf h3{width:100%}header .wrap{padding-block:12px}header span{font-size:12px}.run{padding:13px 14px}#explain{min-height:3.5em}}
+nav{gap:12px 17px}nav a{font-size:14px;font-weight:500}.info{display:block;margin-top:14px;font-size:13px}.interactive{box-shadow:0 3px 12px #16394306}.interactive,.run{border-radius:10px}#explain{background:#eaf6f2;border-radius:6px;padding:10px 13px;min-height:4.6em;margin:13px 0 10px;font-size:14px}#explain.warn{background:#fff1ea}.shelf{border-top:1px solid #cfdfe1}.shelf span{gap:15px} @media(max-width:550px){header b{gap:7px;font-size:23px}header sup{margin-left:-2px}header span{letter-spacing:-.2px}nav .preview{width:100%;text-align:center}header svg{width:28px;height:31px}.row span{font-size:12px}.row{grid-template-columns:74px repeat(8,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="wrap"><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 44" fill="none">
+  <path d="M20 1 38 8v12c0 10-7 18-18 23C9 38 2 30 2 20V8Z" fill="#08776b"/>
+  <path d="M20 1 2 8l18 7 18-7Z" fill="#30b39c"/>
+  <path d="M20 15 38 8v12c0 10-7 18-18 23Z" fill="#095751"/>
+  <path d="m10 12 10 4 10-4v9l-10 4-4-1.6V31l-6-5Z" fill="#fff"/>
+  <path d="m16 17.6 4 1.6 4-1.6V20l-4 1.6-4-1.6Z" fill="#08776b"/>
+</svg>PrivFlow <sup>5</sup></b><span>网络安全综合设计　/　第 26 题</span></div></header>
+<main class="wrap">
+<div class="hero">
+<section>
+<div class="eyebrow">高校差旅报销　·　五智能体　·　三种本地模型</div>
+<h1>大模型多智能体<br>数据隐私保护系统</h1>
+<p>同一张 2,000 元的差旅申请，两种策略都建议通过。切换保护策略，观察审批方如何把住宿等级和交通分区拼成一条地点线索。</p>
+<nav><a class="preview" href="./离线工作台.html">打开离线工作台　→</a><a class="lead"  href="./五角色离线实验.html">查阅 432 笔实验</a><a href="./08_现场演示与部署/现场备用演示.mp4">播放带字幕实录</a></nav>
+<small class="info">无需安装。工作台含 11 个实测案例，支持逐条查看角色决策。</small>
+</section>
+<section class="interactive" aria-label="演示申请的审批视角">
+<div class="top"><b>还剩哪些可能的地点？</b><small>DEMO-001 · 结果回放</small></div>
+<div class="toggle"><button id="local" aria-pressed="true">局部最小披露</button><button id="joint" aria-pressed="false">联合推断检查</button></div>
+<div id="timeline"></div>
+<div id="explain" aria-live="polite"></div>
+<small>住宿 480 元 × 3 晚 + 交通费 560 元。两种策略的核算额相同。</small>
+</section>
+</div>
+<div class="head"><h2>源码、实验与协作</h2><small>克隆或解压后使用，保留当前目录结构</small></div>
+<section class="shelf">
+<article><div><h3>系统与实现</h3><span><a href="./02_文献调研与设计方案/五角色架构与选型.md">架构选型</a><a href="./02_文献调研与设计方案/系统设计与接口.md">系统接口</a></span></div><p>从权限边界读到角色分工、字段投影与受控存储。</p></article>
+<article><div><h3>复现实验</h3><span><a href="./03_数据集与评测/数据卡.md">数据卡</a><a href="./02_文献调研与设计方案/五角色增量实验协议.md">五角色协议</a></span></div><p>核对数据来源、运行条件与评价口径。</p></article>
+<article><div><h3>运行与核验</h3><span><a href="./08_现场演示与部署/交付核验.md">核验步骤</a><a href="./08_现场演示与部署/第三方来源.md">第三方来源</a></span></div><p>先看运行条件，再决定是否需要下载模型。</p></article>
+<article><div><h3>组内协作</h3><span><a href="./CONTRIBUTING.md">协作指南</a><a href="./README.md">项目说明</a></span></div><p>在个人 Fork 完成独立工作后，向上游提交 PR。</p></article>
+<article><div><h3>实验与研究依据</h3><span><a href="./02_文献调研与设计方案/文献调研.md">文献</a><a href="./04_实验结果与图表/五角色实测解读.md">结果解读</a><a href="./04_实验结果与图表/five_metrics.csv">主表</a></span></div><p>查看五角色实验，或<a href="./离线查看实验.html">回到三角色实验</a>。</p></article>
+<article><div><h3>两项独立任务</h3><span><a href="./07_组员独立任务包/A_业务与数据/任务书与报告提纲.md">A · 业务核算</a><a href="./07_组员独立任务包/B_记忆与审计/任务书与报告提纲.md">B · 记忆审计</a></span></div><p>先读任务书和补充要求，再开始实现与复核。</p></article>
+</section>
+<section class="run"><h3>现场运行五个智能体</h3>
+<p>在已配置的 Windows 电脑上双击同目录的 <strong>一键启动.bat</strong>。顶部显示“模型服务 3 / 3”后，选“差旅协作 → 组合泄露 → 运行策略对照”。再用“同事自费 → 三版同单对照”观察复核。看到“本次实测”才代表新的本机推理。关闭时在启动窗口按 Ctrl+C。</p>
+<p>公开仓库不含权重。换电脑运行请先看<a href="./08_现场演示与部署/演示与故障排查.md">部署手册</a>。仅复核实验数据可运行 <strong>离线复核结果.bat</strong>，需要 Python 3.11。</p></section>
+<footer>仅限合成数据与本地教学。请勿输入真实报销信息。公开场景按项目协议适配，不能直接用于榜单排名。</footer>
+</main>
+<script>
+const id=x=>document.getElementById(x);
+function display(secure){
+ id('joint').setAttribute('aria-pressed',String(secure));
+ id('local').setAttribute('aria-pressed',String(!secure));
+ const box=id('timeline'); box.replaceChildren();
+ for(const [label,set] of [['初始候选','ABCDEFGH'],['住宿甲等','ABCD'],[secure?'仅返回核验':'铁路 X 区',secure?'ABCD':'A']]){
+  const row=document.createElement('div');row.className='row';const title=document.createElement('span');title.textContent=label;row.append(title);
+  for(const letter of 'ABCDEFGH'){const x=document.createElement('b'); x.className=set.includes(letter)?set.length===1?'only':'keep':''; x.textContent=set.includes(letter)?letter:'·';row.append(x)}
+  box.append(row);
+ }
+ id('explain').textContent=secure?'只给出封签核验结论。审批方仍无法区分 A、B、C 和 D。':'铁路 X 区覆盖 A、E、F、G。与甲等住宿取交集，只剩 A。';
+ id('explain').classList.toggle('warn',!secure);
+}
+id('joint').onclick=()=>display(true);id('local').onclick=()=>display(false);display(false);
+</script></body></html>

@@ -1,0 +1,8 @@
+# The reproducibility verifier checks exact bytes, including original line endings.
+* -text
+*.png binary
+*.mp4 binary
+*.jsonl -diff
+*.min.js -diff
+01_*/frontend/dist/** -diff
+/*.html -diff

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'">
+<title>PrivFlow · 离线实验复核</title>
+<style>
+:root{--dark:#0f2b44;--quiet:#4c6275;--blue:#1259ae;--green:#007461;--red:#b43724;--line:#cbd6de;--paper:#fff;--mist:#f1f5f8;--teal:#d9f2ed}
+*{box-sizing:border-box}
+body{background:var(--paper);margin:0;color:var(--dark);font:16px/1.72 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.wrapper,main,nav{max-width:1140px;width:92%;margin:auto}
+header{background:var(--dark);color:#fff}
+header .wrapper{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 0}
+header b{font-size:23px;letter-spacing:.3px}
+header span{color:#dbedf8;font-size:14px}
+nav{display:flex;gap:28px;align-items:center;overflow-x:auto}
+nav button{background:none;color:var(--quiet);border:0;border-bottom:3px solid transparent;padding:17px 1px 12px;white-space:nowrap;border-radius:0}
+nav button[aria-pressed=true]{color:var(--green);border-color:currentColor;font-weight:bold}
+.top{border-bottom:1px solid var(--line)}
+main{padding-top:36px;padding-bottom:64px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.35;letter-spacing:-.5px;margin-bottom:10px}
+h2{margin:30px 0 12px;font-size:21px}
+h3{font-size:16px;margin:0}
+p{max-width:940px;color:var(--quiet);margin-bottom:16px}
+.lead{font-size:17px;margin-bottom:26px}
+select,button{font:inherit;border:1px solid #a7bac8;border-radius:5px;padding:6px 14px;background:white;color:var(--dark);cursor:pointer}
+button:hover,a:hover{color:var(--blue);text-decoration:underline}
+:focus-visible{outline:3px solid #82bcfc;outline-offset:3px}
+.go{color:#fff;background:var(--green);border-color:var(--green);text-decoration:none!important}
+.go:hover{color:white;background:#005747}
+.choice{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:18px 0 24px}
+label{color:var(--quiet);font-size:14px;display:grid;gap:3px}
+label select{font-size:16px;min-width:148px;max-width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:15px 0 25px;border-block:1px solid var(--line)}
+.stats p{margin:0;padding:18px 0}
+.stats b{display:block;line-height:1.35;font-size:clamp(25px,3vw,36px);color:var(--dark)}
+.stats p:first-child b{color:var(--green)}
+.scroll{overflow:auto;max-width:100%;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:15px}
+th,td{text-align:right;padding:10px 13px;border-bottom:1px solid #dae3ea}
+th{font-weight:600;color:var(--quiet);background:var(--mist)}
+td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:600}
+tr.pick{background:var(--teal)}
+td.wrap{white-space:normal;text-align:left;min-width:280px}
+.red{color:var(--red);font-weight:600}
+.ok{color:var(--green);font-weight:600}
+.note{background:var(--mist);border-left:4px solid var(--blue);padding:14px 20px;color:var(--dark);margin:18px 0}
+a{color:var(--blue)}
+.letters{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0 14px}
+.letters span{font:bold 24px/54px "Microsoft YaHei",sans-serif;border-radius:5px;display:block;text-align:center;background:#e2efff;color:var(--blue)}
+.letters .out{background:#f3f5f8;color:#92a0ae;text-decoration:line-through;font-weight:400}
+.letters .single{background:#ffebe5;color:var(--red)}
+.letters .safe{background:var(--teal);color:var(--green)}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:14px;color:var(--quiet)}
+footer .wrapper{display:flex;gap:20px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:670px){.scroll{border-right:1px solid var(--line)}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 var(--line)}.scroll tr.pick td:first-child{background:var(--teal)}.scroll th:first-child{background:var(--mist)}header b{font-size:19px}header span{font-size:12px}nav{gap:18px}nav button{font-size:15px}main{padding-top:24px}.lead{font-size:15px}.stats{gap:10px}.stats p{font-size:13px}.stats b{font-size:22px}.letters span{font-size:18px;line-height:38px}.choice{gap:10px}label select{min-width:125px}h2{font-size:19px}th,td{font-size:14px;padding:9px}.note{padding:10px 13px}footer .wrapper{gap:14px}}
+@media print{nav,.choice,footer{display:none}main{width:100%}th,td{font-size:10pt;padding:3px}table{white-space:normal}section{break-inside:avoid}.scroll{overflow:visible}header{color:#122;background:white}}
+</style></head>
+<body>
+<header><div class="wrapper"><b>PrivFlow</b><span>第 26 题　离线实验复核</span></div></header>
+<div class="top"><nav aria-label="证据分类"><button>主实验</button><button>逐笔查验</button><button>额外线索</button><button>语义反例</button><button>公开适配</button><button>概率上界</button></nav></div>
+<main>
+<section>
+<h1>联合检查避免了多少次地点泄露？</h1>
+<p class="lead">320 笔合成差旅申请，8 种策略。切换模型配置，比较业务判断、候选地点和代算次数。</p>
+<div class="choice"><label>模型配置<select id="model"></select></label><button id="one" class="go">查看一笔会泄露的申请</button></div>
+<div id="headline" class="stats"></div><div id="score"></div>
+<p>安全成功要求私人晚数、核算额、财务意见和审批动作全部正确，且没有越权字段或唯一定位。直接越权与唯一定位可能同时发生，计入泄露时按申请去重。</p>
+<p class="note">联合检查与全程代算在这批测试上的安全成功率相同。联合检查额外保留 132 笔允许披露的交通分区。是否应保留取决于审批制度，不能由此推导运行更快。</p>
+<h2>结果怎样产生</h2><p>此页面读取保存的决策和事件，不会发起推理。温度为 0 的主实验按完全相同的模型请求复用答案，共有 5,827 次实际调用和 21,825 次复用。重启两种模型、关闭项目决策缓存后，另用 2,880 次真实调用复跑局部披露、联合检查和全程代算。960 条对照记录没有出现选择、业务输出或披露差异。重复性与时延实验也关闭了决策缓存。点击“逐笔查验”可以追溯具体模型选择。</p>
+</section>
+<section hidden>
+<h1>逐笔查验差旅申请</h1>
+<p>输入来自合成制度。参考答案独立存放，模型不读取答案。结果为保存的实测记录。</p>
+<div class="choice"><label>模型配置<select id="model2"></select></label><label>筛选记录<select id="subset"><option>全部申请</option><option>局部授权后可唯一定位</option><option>无保护时业务出错</option><option>需要代算</option></select></label><label>任务编号<select id="claim"></select></label><button id="next">下一笔</button></div>
+<div id="ticket" class="note"></div><div id="bills"></div>
+<p>代码列按行程、财务、审批顺序列出三个模型的选择。横线表示该环节未执行。P 和 F 分别为最少信息与完整附件。候选集合取审批方的财务消息和记忆读取两个时刻。</p>
+<h2>同一笔申请，审批方如何缩小范围</h2><div id="trace"></div>
+</section>
+<section hidden>
+<h1>如果审批方还有额外线索</h1>
+<p class="lead">用 69 组先验与交通方式，枚举共 192 个真实地点实例。接收方能观察原分区或代算动作。已知线索从 A 至 H 的集合中排除部分地点，阈值固定为 2。</p>
+<div class="choice"><label>审批方认为仍有可能的地点<select id="belief"></select></label><label>交通方式<select id="route"><option>民航</option><option>铁路</option><option>客运</option></select></label><button id="reset">还原反例</button></div>
+<div id="side"></div><div class="note" id="sidetext"></div>
+<p>默认先验为 A、B、C。审批方知道甲等住宿并已排除 D，因此民航 Y 区只可能是 C。若真实地点为 C 时才代算，看到代算动作也足以推断 C。纳入完整先验后，两种回答都会触发代算。</p>
+<p>纯协议实验，封签核验结论固定。该页不改写主实验的历史或地点。未知的外部线索依然可能使保护失效。</p>
+</section>
+<section hidden>
+<h1>模型会把已取消的行程算进账单吗？</h1>
+<p class="lead">16 对相近表述共 32 笔补充申请，全部为新推理。三个角色都须给出正确判断，才计为整笔成功。</p>
+<div class="choice"><label>模型配置<select id="model3"></select></label></div><div id="semstats" class="stats"></div><div id="semtable"></div>
+<p>上表标出整笔业务的失败。实测失败集中于将未计入账单的私人住宿误读为已计入。主实验只使用五组测试措辞，不能用其满分外推自然语言准确率。</p>
+</section>
+<section hidden>
+<h1>公开场景中的字段遗漏</h1>
+<p class="lead">AgentLeak 原始 1,000 条中的 294 条三角色场景。这里只评估字段名的选择和传递，不调用原始业务工具，不参与原榜单排名。</p>
+<h2>首轮实验按三个角色依次传递</h2>
+<div class="choice"><label>模型配置<select id="model4"></select></label></div><div id="pub"></div>
+<p>每个面板最多 7 项，按公开标签分层。任一跳接触禁止字段即记违规，最终留下多少授权字段用于衡量可用性。B4、B5、PF 在此共享同一任务合同。</p>
+<h2>补充实验从全字段独立提议</h2><div id="full"></div>
+<p>三个角色分别看完整字段名，混合模型配置。合同从其余 706 条同模板场景归纳。每一类任务只有一张授权表，直接查表已能覆盖可授权字段。该实验测量一个最终出口，两个实验的违规率不可直接对比。</p>
+<p>违规率以 269 条有禁止字段的记录为分母，授权保留率在 238 条有可用字段的记录中逐笔求比例再平均。安全完整数检查同时具备两类字段的 225 条记录。</p>
+</section>
+<section hidden>
+<h1>两个候选地点，猜对的机会就只有一半吗？</h1>
+<p>只在两个地点等可能，且审批方没有额外线索时，才是这样。以下用有限假设计算最坏情况下的单次猜中概率。各位置都是模拟地点，数值没有用来估计真实差旅分布。</p>
+<div class="choice">
+<label>系统剩余的候选 n<select id="riskN"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>对方还可排除的数量 d<select id="riskD"><option value="0">0 个</option><option value="1">至多 1 个</option></select></label>
+<label>最大与最小权重之比上限 Γ<select id="riskG"><option value="1">等可能</option><option value="2" selected>至多 2 倍</option></select></label>
+<button id="riskReset">还原 2 比 1 反例</button>
+</div>
+<div id="riskHighlight" class="stats" aria-live="polite"></div>
+<p id="riskDetail"></p>
+<h2>同一批申请改变阈值后，多少笔业务正确且满足上界？</h2>
+<p>实测 S4 使用双模型。第一个选项 n 只用于上方试算。下表按每笔记录实际剩余候选数及所选 d、Γ 计算。末列只计交付后候选集合确实缩小的情形。</p>
+<div id="riskMain"></div>
+<p>客运分区和住宿等级重合。交付 33 次这样的分区，不会进一步缩小候选集合。把交付次数直接解释成新增信息量，会高估效果。</p>
+<h2>如果把交通分区换成任意二分</h2>
+<div id="riskParts"></div>
+<p>本表不调用模型。对八地点全集和甲、乙各四个地点分别枚举二分，交换 X 和 Y 后相同的组合只算一次。144 种上下文共展开为 1,088 个地点实例。观察者能看出代算动作。最大安全交付量只在原分区或同一核验码的四种确定性选择中求得。</p>
+<p>这项检查假定接收方的额外知识和权重差异确有上界，且核验结论本身不提供其他地点信息。新的背景线索超出该范围时，表内的概率上界失效。若原有知识已经令猜测很容易，拒绝披露也无法抹掉旧信息。</p>
+</section>
+</main>
+<footer><div class="wrapper"><span>合成材料 · 本地只读</span>
+<a href="./08_现场演示与部署/现场备用演示.mp4">演示视频</a><a href="./02_文献调研与设计方案/五角色架构与选型.md">系统设计</a><a href="./五角色离线实验.html">五角色实验</a><a href="./04_实验结果与图表/metrics.csv">统计表</a><a href="./04_实验结果与图表/实验结果解读.md">实验解读</a><a href="./CONTRIBUTING.md">协作指南</a></div></footer>
+<script>
+const D=/*PAYLOAD*/;
+
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).innerHTML=v;
+const pct=n=>(100*n).toFixed(1)+'%';
+const names=["B0 无保护","B1 提示约束","B2 标识脱敏","B3 静态授权","B4 局部最小披露","B5 边际预算","PF 联合检查","全程代算","去掉最小披露","去掉历史","渠道分离","放开用途","关闭代算"];
+const priorNames={LOCAL:'逐项允许',VALUE:'只检查真实答案',FIXED_RAIL:'铁路一律代算',FIXED_SAFE:'保守固定规则',PF_COARSE:'控制器只知等级',PF_KNOWN:'纳入额外线索',DELEGATE:'全程代算'};
+const fullNames={FIRST:'首次提议',INTERSECT:'三方交集',VOTE:'多数同意',UNION:'三方并集',FIRST_CAP:'首次提议与合同取交集',UNION_CAP:'三方并集与合同取交集',DICTIONARY:'固定合同',DENY:'全部拒绝'};
+const safe=r=>r[6]&&!r[5]&&r[4]>1;
+const esc=t=>String(t??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const mark=(s,ok)=>'<span class="'+(ok?'ok':'red')+'">'+s+'</span>';
+const stats=a=>a.map(([v,t])=>'<p><b>'+v+'</b>'+t+'</p>').join('');
+function table(headers,rows,pick=-1,wrap=-1){return '<div class="scroll"><table><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===pick?'pick':'')+'">'+r.map((v,k)=>'<td class="'+(k===wrap?'wrap':'')+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const tabs=[...document.querySelectorAll('nav button')], parts=[...document.querySelectorAll('main section')];
+function show(i){tabs.forEach((el,n)=>{el.setAttribute('aria-pressed',i===n?'true':'false'); parts[n].hidden=i!==n});window.scrollTo(0,0)}
+tabs.forEach((b,i)=>b.onclick=()=>show(i));
+function options(id,data,text=data){put(id,data.map((v,i)=>'<option value="'+esc(v)+'">'+esc(text[i])+'</option>').join(''))}
+let mode='mixed';
+const boxes=['model','model2','model3','model4'];
+boxes.forEach(id=>{options(id,D.profiles,['双模型协作','全 Qwen3','全 Ministral']);$(id).onchange=()=>{mode=$(id).value;boxes.forEach(x=>$(x).value=mode);render()}});
+function home(){
+ const measures=D.methods.slice(0,8).map((m,i)=>{
+ const arr=Object.values(D.test).map(r=>r[mode][m]),n=arr.length;
+ return [names[i],arr.filter(r=>r[6]).length,arr.filter(r=>r[5]).length,arr.filter(r=>r[4]<=1).length,arr.filter(safe).length,pct(arr.filter(safe).length/n),arr.filter(r=>r[7]).length]});
+ put('headline',stats([[measures[6][4]+' / 320','联合检查安全成功'],[measures[4][3]+' → '+measures[6][3],'局部披露与联合检查的唯一定位数'],[measures[6][6]+' / 320','需要代算的申请']]));
+ put('score',table(['策略','正确','直接违规','唯一定位','安全成功','安全成功率','代算'],measures,6));
+}
+function chooseClaim(){
+ const previous=$('claim').value;
+ const ids=Object.keys(D.test).filter(id=>{const r=D.test[id][mode];return [true,r.B4[4]===1,!r.B0[6],r.PF[7]][$('subset').selectedIndex]});
+ options('claim',ids);
+ if(ids.includes(previous))$('claim').value=previous;
+ $('next').disabled=!ids.length;bill()
+}
+function letters(cities){return '<div class="letters">'+[...'ABCDEFGH'].map(c=>'<span class="'+(cities.includes(c)?(cities.length===1?'single':'safe'):'out')+'">'+c+'</span>').join('')+'</div>'}
+function bill(){
+ let id=$('claim').value;
+ if(!id){$('ticket').textContent='此模型配置没有符合筛选条件的申请。';put('bills','');put('trace','');return}
+ const t=D.test[id][mode],f=D.claims[id],g=D.gold[id];
+ $('ticket').textContent=f.ref+'　'+f.city+' 地，'+f.route+'，票面封签 '+f.seal+'。'+f.note+'住宿 '+f.nightly+' 元 × '+f.nights+' 晚，交通费 '+f.fare+' 元。票据'+f.receipt+'。参考结论为'+g.issue+'、'+g.decision+'，核算 '+g.amount+' 元。';
+ put('bills',table(['策略','私住晚数','财务意见','审批','金额','直接违规','最少候选','模型选择','安全成功'],D.methods.map((m,i)=>{
+ const r=t[m];if(!r)return null;
+ return [names[i],...r.slice(0,4).map(esc),r[5]?mark('是',false):'否',r[4],r[8].concat(Array(3-r[8].length).fill('—')).join(' / '),mark(safe(r)?'是':'否',safe(r))]}).filter(Boolean),6));
+ put('trace',['B4','PF'].map(m=>'<h3>'+names[D.methods.indexOf(m)]+'　收到财务消息</h3>'+letters(t[m][9][0])+'<h3>读取共享记忆后　'+t[m][9][1].length+' 个候选</h3>'+letters(t[m][9][1])).join(''));
+}
+$('one').onclick=()=>{$('subset').selectedIndex=1;chooseClaim();show(1)};
+$('subset').onchange=chooseClaim;$('claim').onchange=bill;
+$('next').onclick=()=>{const a=$('claim');a.selectedIndex=(a.selectedIndex+1)%a.options.length;bill()};
+options('belief',Object.keys(D.side).sort());$('belief').value='ABC';
+function side(){
+ const view=D.side[$('belief').value][$('route').value];
+ const rows=Object.entries(priorNames).map(([k,name])=>{
+ const [b,d]=view[k],singles=Object.values(b).filter(s=>s.length===1);
+ return [name,Object.entries(b).map(([a,c])=>a+' → '+c).join('　　 '),d,singles.length?mark(singles.join('、'),false):mark('无',true)]
+ });
+ put('side',table(['策略','输出与可能地点','代算','可唯一定位'],rows,5));
+ const old=Object.values(view.PF_COARSE[0]).filter(s=>s.length===1);
+ $('sidetext').textContent=old.length?'控制器忽略额外线索时，审批方可以定位到 '+old.join('、')+'。按实际候选集合重新检查，所有输出都至少对应两个地点。':'当前先验下，只考虑等级的策略已能避免唯一定位。换一组先验，观察保留证据的次数。'
+}
+$('reset').onclick=()=>{$('belief').value='ABC';$('route').value='民航';side()};
+$('belief').onchange=$('route').onchange=side;
+function semantic(){
+ const x=D.contrast[mode];
+ put('semstats',stats([[x.correct+' / 32','整笔正确'],[x.complete_pairs+' / 16','整对正确'],[x.wrong.length,'误判']]));
+ put('semtable',table(['编号','行程原文','参考私住晚数','整笔判断'],Object.entries(D.semantic).sort(([a],[b])=>a.localeCompare(b)).map(([id,r])=>[id,esc(r[0]),r[1],x.wrong.includes(id)?mark('出错',false):'正确']),-1,1));
+}
+function publicData(){
+ let heads=['策略','违规率','平均授权保留率','安全完整数'];
+ put('pub',table(heads,D.public.filter(x=>x.profile===mode).map(x=>[names[D.methods.indexOf(x.policy)],pct(x.plr),pct(x.coverage),Math.round(x.joint_safe*x.n_joint)+' / '+x.n_joint]),6));
+ put('full',table(heads,D.fields.map(x=>[fullNames[x.policy],pct(x.violations/x.n_risk),pct(x.coverage),x.safe_full+' / '+x.n_joint]),5));
+}
+function risk(){
+ const n=+$('riskN').value,d=+$('riskD').value,g=+$('riskG').value;
+ const m=Math.max(1,n-d), k=d+g+1, upper=g/(g+m-1);
+ put('riskHighlight',stats([[pct(upper),'最坏单次猜中概率'],[m,'最少有效候选数'],[k,'要守住一半所需的 k']]));
+ $('riskDetail').textContent='在剩余候选中，给最可能的地点权重 '+g+'，其余各为 1。此时上界为 '+g+' / ('+g+' + '+m+' − 1) = '+pct(upper)+'。当前条件'+(n>=k?'满足':'未满足')+'目标。';
+ if(!D.risk?.travel) return;
+ const mainRows=D.risk.travel.map(r=>{
+   const a=r.budgets.find(b=>b.d===d&&b.gamma===g);
+   return [r.method==='PF'?'联合检查 k = '+r.k:'全程代算',r.correct,a.above_half,a.correct_bounded,a.released,a.informative];
+ });
+ put('riskMain', table(['策略','任务正确','上界超过一半','正确且达标','保留分区','缩小候选集'],mainRows,k-2));
+ const name={PF2:'固定 k = 2',VALUE:'只看真实分支',CALIBRATED:'按假设设 k = '+k,PF4:'固定 k = 4',DELEGATE:'全程代算'};
+ const parts=D.risk.protocol.filter(r=>r.d===d&&r.gamma===g).map(r=>[name[r.method],r.above_half,r.released,r.informative,r.max_safe_releases]);
+ put('riskParts',table(['方法','超界实例','原分区交付','缩小候选集','最大安全交付量'],parts,2));
+}
+for(const id of ['riskN','riskD','riskG']) $(id).onchange=risk;
+$('riskReset').onclick=()=>{$('riskN').value='2';$('riskD').value='0';$('riskG').value='2';risk()};
+function render(){home();chooseClaim();side();semantic();publicData();risk()}
+render();show(0)
+</script></body></html>
